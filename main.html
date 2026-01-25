@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vedanta International Wellness Spa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ============ RESET & BASE ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --black: #000000;
+            --yellow: #FFD700;
+            --dark-yellow: #D4AF37;
+            --light-gray: #111111;
+            --medium-gray: #222222;
+            --gold-gradient: linear-gradient(135deg, #FFD700, #D4AF37);
+            --gold-glow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--black);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            opacity: 0;
+            animation: fadeInBody 0.5s ease 1.5s forwards;
+        }
+        
+        @keyframes fadeInBody {
+            to { opacity: 1; }
+        }
+        
+        /* ============ ELEGANT PRELOADER ============ */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        .preloader-content {
+            text-align: center;
+        }
+        
+        .preloader-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+        
+        .logo-circle {
+            width: 100%;
+            height: 100%;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s infinite ease-in-out;
+            position: relative;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 215, 0, 0.4); }
+        }
+        
+        .logo-circle::before {
+            content: '';
+            position: absolute;
+            width: 130%;
+            height: 130%;
+            border: 2px solid var(--yellow);
+            border-radius: 50%;
+            animation: rotate 3s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .logo-circle::after {
+            content: '';
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50%;
+            animation: rotate 4s linear infinite reverse;
+        }
+        
+        .loading-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 215, 0, 0.1);
+            margin: 20px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .loading-progress {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0%;
+            background: var(--gold-gradient);
+            border-radius: 10px;
+            animation: loadingProgress 1.5s ease forwards;
+        }
+        
+        @keyframes loadingProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        
+        /* ============ CONTAINER ============ */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* ============ HEADER ============ */
+        header {
+            background-color: rgba(0, 0, 0, 0.98);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 0;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-bottom: 3px solid var(--yellow);
+            transform: translateY(-100%);
+            animation: slideDownHeader 0.8s ease 1.5s forwards;
+        }
+        
+        @keyframes slideDownHeader {
+            to { transform: translateY(0); }
+        }
+        
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        /* LOGO SECTION */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex: 1;
+        }
+        
+        .logo-container {
+            width: 70px;
+            height: 70px;
+            background: var(--gold-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--yellow);
+            box-shadow: var(--gold-glow);
+            transition: all 0.4s ease;
+            flex-shrink: 0;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 1.6s forwards;
+        }
+        
+        .logo-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .logo-text-container {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 1.7s forwards;
+        }
+        
+        .logo-main {
+            color: var(--yellow);
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+        
+        .logo-sub {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 400;
+            line-height: 1;
+        }
+        
+        /* NAVIGATION */
+        .nav-section {
+            flex: 2;
+            display: flex;
+            justify-content: center;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 1.8s forwards;
+        }
+        
+        .main-nav {
+            display: flex;
+            gap: 30px;
+            background: rgba(255, 215, 0, 0.05);
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 0;
+            position: relative;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .nav-link:hover {
+            color: var(--yellow);
+        }
+        
+        .nav-link.active {
+            color: var(--yellow);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* ACTION SECTION */
+        .action-section {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 15px;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease 1.9s forwards;
+        }
+        
+        .book-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--gold-gradient);
+            color: var(--black);
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            white-space: nowrap;
+            box-shadow: var(--gold-glow);
+        }
+        
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+        
+        /* MOBILE MENU BUTTON */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--yellow);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 200px 0 120px;
+            text-align: center;
+            margin-top: 85px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeIn 1s ease 2s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .hero h1 {
+            font-size: 52px;
+            color: var(--yellow);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            line-height: 1.2;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease 2.2s forwards;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease 2.4s forwards;
+        }
+        
+        /* ============ BUTTONS ============ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--gold-gradient);
+            color: var(--black);
+            padding: 16px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--gold-glow);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease 2.6s forwards;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--yellow);
+            border: 2px solid var(--yellow);
+            box-shadow: none;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        /* ============ ANIMATION KEYFRAMES ============ */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ============ SECTION STYLES ============ */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        
+        .section-bg {
+            background-color: var(--light-gray);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .section-title.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .section-title h2 {
+            font-size: 38px;
+            color: var(--yellow);
+            display: inline-block;
+            padding-bottom: 15px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 4px;
+            background: var(--gold-gradient);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            transition: width 0.8s ease 0.3s;
+        }
+        
+        .section-title.visible h2::after {
+            width: 100px;
+        }
+        
+        /* ============ ABOUT SECTION ============ */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            color: var(--yellow);
+            font-size: 28px;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .about-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gold-gradient);
+        }
+        
+        /* ============ ROOMS SECTION ============ */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .room-card {
+            background: var(--black);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+        }
+        
+        .room-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--yellow);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.1);
+        }
+        
+        .room-header {
+            background: var(--gold-gradient);
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .room-header h3 {
+            color: var(--black);
+            font-size: 24px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .room-body {
+            padding: 30px;
+        }
+        
+        /* ============ MASSAGES SECTION ============ */
+        .massage-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .category-card {
+            background: var(--black);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(40px) rotateX(20deg);
+        }
+        
+        .category-card.visible {
+            opacity: 1;
+            transform: translateY(0) rotateX(0);
+        }
+        
+        .category-card:hover {
+            border-color: var(--yellow);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(255, 215, 0, 0.1);
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .category-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--yellow);
+            font-size: 24px;
+        }
+        
+        .category-title {
+            color: var(--yellow);
+            font-size: 22px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .massage-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .massage-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .massage-item:last-child {
+            border-bottom: none;
+        }
+        
+        .massage-name {
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .massage-price {
+            color: var(--yellow);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        /* ============ SERVICES SECTION ============ */
+        .services-container {
+            background: var(--black);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+            margin-top: 30px;
+        }
+        
+        .services-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .services-table th {
+            background: var(--gold-gradient);
+            color: var(--black);
+            padding: 20px;
+            text-align: left;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 16px;
+        }
+        
+        .services-table td {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            color: #ddd;
+            vertical-align: top;
+        }
+        
+        .services-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .services-table tr {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.6s ease;
+        }
+        
+        .services-table tr.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .services-table tr:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .service-name {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .service-desc {
+            color: #bbb;
+            font-size: 14px;
+            display: block;
+            margin-top: 5px;
+        }
+        
+        .price-tag {
+            color: var(--yellow);
+            font-weight: 700;
+            font-size: 18px;
+            white-space: nowrap;
+        }
+        
+        .duration {
+            color: #bbb;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        
+        /* ============ CONTACT SECTION ============ */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            background: var(--black);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateY(40px) rotateY(20deg);
+        }
+        
+        .contact-card.visible {
+            opacity: 1;
+            transform: translateY(0) rotateY(0);
+        }
+        
+        .contact-card:hover {
+            border-color: var(--yellow);
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: var(--yellow);
+        }
+        
+        /* CONTACT NUMBERS */
+        .contact-numbers {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+            align-items: center;
+        }
+        
+        .contact-number {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            padding: 12px 24px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .contact-number:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .contact-number i {
+            color: var(--yellow);
+            font-size: 20px;
+        }
+        
+        /* ============ FOOTER ============ */
+        footer {
+            background: #000;
+            border-top: 3px solid var(--yellow);
+            padding: 80px 0 30px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            color: var(--yellow);
+            font-size: 22px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-links a:hover {
+            color: var(--yellow);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--yellow);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+        
+        .social-link:hover {
+            background: var(--gold-gradient);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        /* ============ MOBILE NAVIGATION ============ */
+        .mobile-nav {
+            display: none;
+            background: rgba(0, 0, 0, 0.98);
+            padding: 20px;
+            border-top: 2px solid var(--yellow);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            backdrop-filter: blur(15px);
+            transform-origin: top;
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-nav.active {
+            display: block;
+            transform: scaleY(1);
+        }
+        
+        .mobile-nav-link {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 15px 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.1);
+            transition: all 0.3s ease;
+            font-size: 14px;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInMobileLink 0.3s ease forwards;
+        }
+        
+        @keyframes slideInMobileLink {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .mobile-nav-link:nth-child(1) { animation-delay: 0.1s; }
+        .mobile-nav-link:nth-child(2) { animation-delay: 0.15s; }
+        .mobile-nav-link:nth-child(3) { animation-delay: 0.2s; }
+        .mobile-nav-link:nth-child(4) { animation-delay: 0.25s; }
+        .mobile-nav-link:nth-child(5) { animation-delay: 0.3s; }
+        .mobile-nav-link:nth-child(6) { animation-delay: 0.35s; }
+        
+        .mobile-nav-link:last-child {
+            border-bottom: none;
+        }
+        
+        .mobile-nav-link:hover,
+        .mobile-nav-link.active {
+            color: var(--yellow);
+            background: rgba(255, 215, 0, 0.05);
+            padding-left: 25px;
+        }
+        
+        /* ============ RESPONSIVE DESIGN ============ */
+        /* Large Tablets & Small Laptops */
+        @media (max-width: 1100px) {
+            .nav-section {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .header-wrapper {
+                padding: 15px 0;
+            }
+            
+            .hero {
+                margin-top: 80px;
+                padding: 150px 0 100px;
+            }
+            
+            .hero h1 {
+                font-size: 42px;
+            }
+        }
+        
+        /* Tablets */
+        @media (max-width: 768px) {
+            .header-wrapper {
+                flex-wrap: nowrap;
+                gap: 15px;
+            }
+            
+            .logo-container {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .logo-main {
+                font-size: 22px;
+            }
+            
+            .logo-sub {
+                font-size: 9px;
+            }
+            
+            .book-btn {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .rooms-grid,
+            .massage-categories,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .services-table th,
+            .services-table td {
+                padding: 15px;
+                font-size: 14px;
+            }
+        }
+        
+        /* Mobile Phones */
+        @media (max-width: 576px) {
+            .preloader-logo {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .header-wrapper {
+                padding: 12px 0;
+            }
+            
+            .logo-section {
+                gap: 12px;
+            }
+            
+            .logo-container {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .logo-main {
+                font-size: 20px;
+            }
+            
+            .logo-sub {
+                font-size: 8px;
+            }
+            
+            .book-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+            }
+            
+            .hero {
+                padding: 100px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 24px;
+            }
+            
+            .category-card,
+            .room-card,
+            .contact-card {
+                padding: 20px;
+            }
+            
+            .contact-number {
+                font-size: 16px;
+                padding: 10px 20px;
+            }
+        }
+        
+        /* Small Phones */
+        @media (max-width: 400px) {
+            .logo-main {
+                font-size: 18px;
+            }
+            
+            .logo-sub {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 24px;
+            }
+            
+            .section-title h2 {
+                font-size: 22px;
+            }
+        }
+        
+        /* FLOATING ANIMATION */
+        .floating-element {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating-element-delay-1 {
+            animation-delay: 0.5s;
+        }
+        
+        .floating-element-delay-2 {
+            animation-delay: 1s;
+        }
+        
+        /* HOVER GLOW EFFECTS */
+        .glow-on-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .glow-on-hover:hover {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- ELEGANT PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo">
+                <div class="logo-circle floating-element">
+                    <!-- YOUR LOGO HERE -->
+                    <img src="logo.jpg.jpeg" alt="Vedanta Spa Logo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                </div>
+            </div>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <div style="color: var(--yellow); font-size: 18px; font-weight: 300; letter-spacing: 3px; margin-top: 20px;">
+                VEDANTA SPA
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-wrapper">
+                <!-- LOGO SECTION -->
+                <div class="logo-section">
+                    <div class="logo-container glow-on-hover">
+                        <!-- YOUR LOGO HERE -->
+                        <img src="logo.jpg.jpeg" alt="Vedanta Spa Logo" class="logo-image">
+                    </div>
+                    <div class="logo-text-container">
+                        <div class="logo-main">Vedanta</div>
+                        <div class="logo-sub">INTERNATIONAL WELLNESS SPA</div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Section -->
+                <div class="nav-section">
+                    <nav class="main-nav">
+                        <a href="#home" class="nav-link active">Home</a>
+                        <a href="#about" class="nav-link">About</a>
+                        <a href="#rooms" class="nav-link">Rooms</a>
+                        <a href="#massages" class="nav-link">Massages</a>
+                        <a href="#services" class="nav-link">Services</a>
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </nav>
+                </div>
+                
+                <!-- Action Section -->
+                <div class="action-section">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <a href="#contact" class="book-btn glow-on-hover">
+                        <i class="fas fa-calendar-alt"></i> Book Now
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Mobile Navigation -->
+            <div class="mobile-nav" id="mobileNav">
+                <a href="#home" class="mobile-nav-link active">Home</a>
+                <a href="#about" class="mobile-nav-link">About Us</a>
+                <a href="#rooms" class="mobile-nav-link">Our Rooms</a>
+                <a href="#massages" class="mobile-nav-link">Massages</a>
+                <a href="#services" class="mobile-nav-link">All Services</a>
+                <a href="#contact" class="mobile-nav-link">Contact & Booking</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Experience Ultimate Wellness</h1>
+            <p class="hero-subtitle">Traditional healing therapies meet modern luxury in our exclusive black & gold sanctuary</p>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-top: 40px; flex-wrap: wrap;">
+                <a href="#services" class="btn glow-on-hover floating-element">
+                    <i class="fas fa-spa"></i> View All Services
+                </a>
+                <a href="#contact" class="btn btn-secondary glow-on-hover floating-element floating-element-delay-1">
+                    <i class="fas fa-calendar-alt"></i> Book Appointment
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Vedanta Spa</h2>
+            </div>
+            <p style="text-align: center; color: #bbb; max-width: 700px; margin: 0 auto 50px; font-size: 18px;" class="section-subtitle">
+                Where ancient healing traditions meet modern luxury for your complete wellness journey
+            </p>
+            
+            <div class="about-content">
+                <div class="about-text content-card">
+                    <h3>Your Sanctuary of Healing</h3>
+                    <p>Established as a haven for those seeking authentic wellness, Vedanta International Spa combines centuries-old healing techniques with contemporary luxury. Our philosophy is rooted in the belief that true wellness comes from harmony between body, mind, and spirit.</p>
+                    <p>Each treatment at Vedanta is carefully crafted using traditional methods passed down through generations, enhanced with modern therapeutic knowledge. We use only natural oils and ingredients, ensuring every session is both effective and environmentally conscious.</p>
+                    
+                    <div class="about-highlights" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 40px;">
+                        <div class="highlight" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(255, 215, 0, 0.05); border-radius: 10px; border-left: 3px solid var(--yellow);">
+                            <i class="fas fa-user-md" style="color: var(--yellow); font-size: 22px;"></i>
+                            <div>
+                                <h4 style="color: var(--yellow); margin-bottom: 5px;">Expert Therapists</h4>
+                                <p style="color: #bbb; font-size: 14px;">Certified in traditional techniques</p>
+                            </div>
+                        </div>
+                        <div class="highlight" style="display: flex; align-items: center; gap: 15px; padding: 15px; background: rgba(255, 215, 0, 0.05); border-radius: 10px; border-left: 3px solid var(--yellow);">
+                            <i class="fas fa-leaf" style="color: var(--yellow); font-size: 22px;"></i>
+                            <div>
+                                <h4 style="color: var(--yellow); margin-bottom: 5px;">Natural Ingredients</h4>
+                                <p style="color: #bbb; font-size: 14px;">Pure oils & organic products</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-text content-card">
+                    <h3>Our Healing Philosophy</h3>
+                    <p>At Vedanta, we believe in the transformative power of touch combined with natural healing elements. Our treatments are designed not just to relax, but to rejuvenate your entire being.</p>
+                    <p>From the traditional Thai massage techniques dating back thousands of years to the purifying rituals of Hammam therapy, every service is delivered with precision and care by our expert therapists.</p>
+                    
+                    <div style="background: rgba(255, 215, 0, 0.05); padding: 25px; border-radius: 10px; margin-top: 30px; border-left: 4px solid var(--yellow);">
+                        <h4 style="color: var(--yellow); margin-bottom: 15px;">Why Our Clients Return</h4>
+                        <p style="color: #bbb;">
+                            ✓ Personalized treatment plans<br>
+                            ✓ Authentic traditional techniques<br>
+                            ✓ Luxurious, clean environment<br>
+                            ✓ Visible, lasting results<br>
+                            ✓ Professional, caring staff
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="section-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Premium Rooms</h2>
+            </div>
+            <p style="text-align: center; color: #bbb; max-width: 700px; margin: 0 auto 50px; font-size: 18px;" class="section-subtitle">
+                Experience luxury and privacy in our specially designed treatment rooms
+            </p>
+            
+            <div class="rooms-grid">
+                <!-- Premium Room -->
+                <div class="room-card glow-on-hover">
+                    <div class="room-header">
+                        <h3>Premium Room</h3>
+                    </div>
+                    <div class="room-body">
+                        <p>The Premium Room is a large, VIP space at the massage spa where you can enjoy any type of massage. It also features a relaxing jacuzzi, making it the perfect place for a truly special and pampering experience.</p>
+                        
+                        <div class="room-features" style="margin-top: 25px;">
+                            <h4 style="color: var(--yellow); margin-bottom: 15px; font-size: 18px;">Available Treatments:</h4>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Aroma Hot Oil Massage
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Candle Massage
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    All Dry & Oil Massages
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="room-features" style="margin-top: 25px;">
+                            <h4 style="color: var(--yellow); margin-bottom: 15px; font-size: 18px;">Room Features:</h4>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Private Jacuzzi
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Large VIP Space
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Premium Ambiance
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Luxury Amenities
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hammam Room -->
+                <div class="room-card glow-on-hover">
+                    <div class="room-header">
+                        <h3>Hammam Room</h3>
+                    </div>
+                    <div class="room-body">
+                        <p>The Hammam Room offers a warm, steamy environment designed for traditional cleansing and massage rituals. It's a dedicated space to embrace the age-old Hammam tradition for deep relaxation and purification.</p>
+                        
+                        <div class="room-features" style="margin-top: 25px;">
+                            <h4 style="color: var(--yellow); margin-bottom: 15px; font-size: 18px;">Available Treatments:</h4>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Aroma Hammam Massage
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Candle Hammam Massage
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Traditional Steam Therapy
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="room-features" style="margin-top: 25px;">
+                            <h4 style="color: var(--yellow); margin-bottom: 15px; font-size: 18px;">Room Features:</h4>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Steam Environment
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Traditional Setup
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Purification Rituals
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Heated Surfaces
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Standard Room -->
+                <div class="room-card glow-on-hover">
+                    <div class="room-header">
+                        <h3>Standard Room</h3>
+                    </div>
+                    <div class="room-body">
+                        <p>Our standard treatment rooms provide a serene and comfortable environment for all our dry and oil massage treatments. These rooms are designed for individual therapy sessions with optimal privacy and comfort.</p>
+                        
+                        <div class="room-features" style="margin-top: 25px;">
+                            <h4 style="color: var(--yellow); margin-bottom: 15px; font-size: 18px;">Available Treatments:</h4>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Thai Massage
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Swedish Massage
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Deep Tissue Massage
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Coconut Oil Massage
+                                </li>
+                                <li style="margin-bottom: 10px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Scrub + Massage Combos
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="room-features" style="margin-top: 25px;">
+                            <h4 style="color: var(--yellow); margin-bottom: 15px; font-size: 18px;">Room Features:</h4>
+                            <ul style="list-style: none; padding-left: 0;">
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Serene Ambiance
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Professional Setup
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Privacy Ensured
+                                </li>
+                                <li style="margin-bottom: 8px; padding-left: 25px; position: relative;">
+                                    <span style="position: absolute; left: 0; color: var(--yellow); font-weight: bold;">✓</span>
+                                    Comfort Focused
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massages Section -->
+    <section id="massages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Massage Therapies</h2>
+            </div>
+            <p style="text-align: center; color: #bbb; max-width: 700px; margin: 0 auto 50px; font-size: 18px;" class="section-subtitle">
+                Choose from our wide range of traditional and modern massage therapies
+            </p>
+            
+            <div class="massage-categories">
+                <!-- Dry Massages -->
+                <div class="category-card glow-on-hover">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-hands"></i>
+                        </div>
+                        <h3 class="category-title">Dry Massages</h3>
+                    </div>
+                    <p style="color: #bbb; margin-bottom: 20px;">Traditional techniques without oils, focusing on pressure points and stretching.</p>
+                    
+                    <ul class="massage-list">
+                        <li class="massage-item">
+                            <span class="massage-name">Thai Massage</span>
+                            <span class="massage-price">₹3000-5000</span>
+                        </li>
+                        <li class="massage-item">
+                            <span class="massage-name">Swedish Massage</span>
+                            <span class="massage-price">₹3500-5500</span>
+                        </li>
+                        <li class="massage-item">
+                            <span class="massage-name">Deep Tissue Massage</span>
+                            <span class="massage-price">₹4000-6000</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Oil Massages -->
+                <div class="category-card glow-on-hover">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-oil-can"></i>
+                        </div>
+                        <h3 class="category-title">Oil Massages</h3>
+                    </div>
+                    <p style="color: #bbb; margin-bottom: 20px;">Therapies using natural oils for deep relaxation and skin nourishment.</p>
+                    
+                    <ul class="massage-list">
+                        <li class="massage-item">
+                            <span class="massage-name">Coconut Oil Massage</span>
+                            <span class="massage-price">₹3500-5500</span>
+                        </li>
+                        <li class="massage-item">
+                            <span class="massage-name">Aroma Hot Oil Massage</span>
+                            <span class="massage-price">₹7000-10500</span>
+                        </li>
+                        <li class="massage-item">
+                            <span class="massage-name">Aroma Hammam Massage</span>
+                            <span class="massage-price">₹8000-13000</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Combination Treatments -->
+                <div class="category-card glow-on-hover">
+                    <div class="category-header">
+                        <div class="category-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3 class="category-title">Combination Treatments</h3>
+                    </div>
+                    <p style="color: #bbb; margin-bottom: 20px;">Specialized treatments combining multiple therapies for enhanced benefits.</p>
+                    
+                    <ul class="massage-list">
+                        <li class="massage-item">
+                            <span class="massage-name">Scrub + Swedish Massage</span>
+                            <span class="massage-price">₹5000-6500</span>
+                        </li>
+                        <li class="massage-item">
+                            <span class="massage-name">Scrub + Deep Tissue</span>
+                            <span class="massage-price">₹5500-7000</span>
+                        </li>
+                        <li class="massage-item">
+                            <span class="massage-name">Candle Massage</span>
+                            <span class="massage-price">₹7000-10500</span>
+                        </li>
+                        <li class="massage-item">
+                            <span class="massage-name">Candle Hammam Massage</span>
+                            <span class="massage-price">₹9000-13000</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section-bg">
+        <div class="container">
+            <div class="section-title">
+                <h2>Complete Service Menu</h2>
+            </div>
+            <p style="text-align: center; color: #bbb; max-width: 700px; margin: 0 auto 50px; font-size: 18px;" class="section-subtitle">
+                All our treatments with detailed pricing and durations
+            </p>
+            
+            <div class="services-container">
+                <table class="services-table">
+                    <thead>
+                        <tr>
+                            <th>Treatment</th>
+                            <th>Duration</th>
+                            <th>Price (₹)</th>
+                            <th>Room</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                <span class="service-name">Thai Massage</span>
+                                <span class="service-desc">Traditional full body with stretching & yoga-like poses</span>
+                            </td>
+                            <td class="duration">60 / 90 / 120 min</td>
+                            <td class="price-tag">3000 / 4000 / 5000</td>
+                            <td>Standard</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Swedish Massage</span>
+                                <span class="service-desc">Deep tissue for chronic muscle tension</span>
+                            </td>
+                            <td class="duration">60 / 90 / 120 min</td>
+                            <td class="price-tag">3500 / 4500 / 5500</td>
+                            <td>Standard</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Deep Tissue Massage</span>
+                                <span class="service-desc">Targets deep muscle layers</span>
+                            </td>
+                            <td class="duration">60 / 90 / 120 min</td>
+                            <td class="price-tag">4000 / 5000 / 6000</td>
+                            <td>Standard</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Coconut Oil Massage</span>
+                                <span class="service-desc">Soothes muscles with natural coconut oil</span>
+                            </td>
+                            <td class="duration">60 / 90 / 120 min</td>
+                            <td class="price-tag">3500 / 4300 / 5500</td>
+                            <td>Standard</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Scrub + Swedish Massage</span>
+                                <span class="service-desc">Exfoliation with massage therapy</span>
+                            </td>
+                            <td class="duration">90 / 120 min</td>
+                            <td class="price-tag">5000 / 6500</td>
+                            <td>Standard</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Scrub + Deep Tissue</span>
+                                <span class="service-desc">Exfoliation with deep massage</span>
+                            </td>
+                            <td class="duration">90 / 120 min</td>
+                            <td class="price-tag">5500 / 7000</td>
+                            <td>Standard</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Aroma Hot Oil Massage</span>
+                                <span class="service-desc">Essential oils for relaxation</span>
+                            </td>
+                            <td class="duration">60 / 90 / 120 min</td>
+                            <td class="price-tag">7000 / 8500 / 10500</td>
+                            <td>Premium</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Candle Massage</span>
+                                <span class="service-desc">Warm candle therapy for muscles</span>
+                            </td>
+                            <td class="duration">60 / 90 / 120 min</td>
+                            <td class="price-tag">7000 / 8500 / 10500</td>
+                            <td>Premium</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Aroma Hammam Massage</span>
+                                <span class="service-desc">Steam room with essential oils</span>
+                            </td>
+                            <td class="duration">60 / 90 / 120 min</td>
+                            <td class="price-tag">8000 / 10000 / 13000</td>
+                            <td>Hammam</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <span class="service-name">Candle Hammam Massage</span>
+                                <span class="service-desc">Candle therapy in steam room</span>
+                            </td>
+                            <td class="duration">60 / 90 / 120 min</td>
+                            <td class="price-tag">9000 / 11000 / 13000</td>
+                            <td>Hammam</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="#contact" class="btn glow-on-hover floating-element-delay-2">
+                    <i class="fas fa-phone-alt"></i> Call to Book Your Treatment
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact & Booking</h2>
+            </div>
+            <p style="text-align: center; color: #bbb; max-width: 700px; margin: 0 auto 50px; font-size: 18px;" class="section-subtitle">
+                Get in touch to schedule your wellness journey
+            </p>
+            
+            <div class="contact-grid">
+                <div class="contact-card glow-on-hover">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3 style="color: var(--yellow); font-size: 24px; margin-bottom: 20px;">Call Us</h3>
+                    <p style="color: #bbb; margin-bottom: 25px;">Speak directly with our wellness consultants</p>
+                    
+                    <div class="contact-numbers">
+                        <div class="contact-number">
+                            <i class="fas fa-phone"></i> +91 7788872255
+                        </div>
+                        <div class="contact-number">
+                            <i class="fas fa-phone"></i> +91 7559974777
+                        </div>
+                    </div>
+                    
+                    <a href="tel:+917788872255" class="btn" style="margin-top: 20px;">
+                        <i class="fas fa-phone"></i> Call Now
+                    </a>
+                </div>
+                
+                <div class="contact-card glow-on-hover">
+                    <div class="contact-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3 style="color: var(--yellow); font-size: 24px; margin-bottom: 20px;">Visit Us</h3>
+                    <p style="color: #bbb; margin-bottom: 25px;">Experience our sanctuary in person</p>
+                    
+                    <div style="margin-top: 25px; text-align: left; padding: 0 20px;">
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: var(--yellow);">Monday - Friday:</strong><br>
+                            9:00 AM - 9:00 PM
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <strong style="color: var(--yellow);">Saturday:</strong><br>
+                            9:00 AM - 10:00 PM
+                        </div>
+                        <div>
+                            <strong style="color: var(--yellow);">Sunday:</strong><br>
+                            10:00 AM - 8:00 PM
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-card glow-on-hover">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3 style="color: var(--yellow); font-size: 24px; margin-bottom: 20px;">Location</h3>
+                    <p style="color: #bbb; margin-bottom: 25px;">Find our luxurious wellness sanctuary</p>
+                    
+                    <div style="margin-top: 25px;">
+                        <p style="color: #bbb; line-height: 1.8;">
+                            Vedanta International Wellness Spa<br>
+                            Wellness Street, Spa District<br>
+                            Luxury Wellness Zone
+                        </p>
+                    </div>
+                    
+                    <div style="margin-top: 25px; padding: 15px; background: rgba(255, 215, 0, 0.05); border-radius: 10px;">
+                        <p style="font-size: 14px; color: var(--yellow);">
+                            <i class="fas fa-info-circle"></i> Walk-ins welcome, appointments recommended
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Vedanta Spa</h3>
+                    <p style="margin-top: 20px; color: #bbb; max-width: 300px;">
+                        Your sanctuary for traditional healing and modern wellness in an exclusive black & gold environment.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tripadvisor"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="#about"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#rooms"><i class="fas fa-chevron-right"></i> Our Rooms</a></li>
+                        <li><a href="#massages"><i class="fas fa-chevron-right"></i> Massages</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-right"></i> All Services</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Contact Info</h3>
+                    <ul class="footer-links">
+                        <li><a href="tel:+917788872255"><i class="fas fa-phone"></i> +91 7788872255</a></li>
+                        <li><a href="tel:+917559974777"><i class="fas fa-phone"></i> +91 7559974777</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Wellness Street, Spa District</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Open 7 Days a Week</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Vedanta International Wellness Spa. All rights reserved. | Designed for ultimate wellness experience
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ============ PRELOADER ============
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // ============ MOBILE MENU ============
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileNav.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // ============ SMOOTH SCROLLING ============
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetElement = document.querySelector(this.getAttribute('href'));
+                if(targetElement) {
+                    // Close mobile menu if open
+                    if (mobileNav.classList.contains('active')) {
+                        mobileNav.classList.remove('active');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ============ SCROLL ANIMATIONS ============
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('section-title')) {
+                        entry.target.classList.add('visible');
+                    }
+                    if (entry.target.classList.contains('content-card')) {
+                        entry.target.classList.add('visible');
+                    }
+                    if (entry.target.classList.contains('category-card')) {
+                        entry.target.classList.add('visible');
+                    }
+                    if (entry.target.classList.contains('room-card')) {
+                        entry.target.classList.add('visible');
+                    }
+                    if (entry.target.classList.contains('contact-card')) {
+                        entry.target.classList.add('visible');
+                    }
+                    if (entry.target.classList.contains('section-subtitle')) {
+                        setTimeout(() => {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }, 200);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.section-title').forEach(el => observer.observe(el));
+        document.querySelectorAll('.content-card').forEach(el => observer.observe(el));
+        document.querySelectorAll('.category-card').forEach(el => observer.observe(el));
+        document.querySelectorAll('.room-card').forEach(el => observer.observe(el));
+        document.querySelectorAll('.contact-card').forEach(el => observer.observe(el));
+        document.querySelectorAll('.section-subtitle').forEach(el => observer.observe(el));
+
+        // ============ TABLE ROW ANIMATIONS ============
+        const tableRows = document.querySelectorAll('.services-table tr');
+        const tableObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, entry.target.dataset.delay || 0);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        tableRows.forEach((row, index) => {
+            row.dataset.delay = index * 50;
+            tableObserver.observe(row);
+        });
+
+        // ============ ACTIVE NAV LINK ON SCROLL ============
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link, .mobile-nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ============ HOVER EFFECTS ============
+        document.querySelectorAll('.btn, .book-btn').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+            });
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // ============ CONTACT NUMBER CLICK ============
+        document.querySelectorAll('.contact-number').forEach(number => {
+            number.addEventListener('click', function() {
+                const phoneNumber = this.textContent.trim();
+                if(window.innerWidth > 768) {
+                    alert(`Call: ${phoneNumber}\n\nFor appointments, please call:\n+91 7788872255\n+91 7559974777`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
